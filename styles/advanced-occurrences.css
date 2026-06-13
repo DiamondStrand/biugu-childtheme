@@ -1,0 +1,248 @@
+/* ==========================================================================
+   BIUGU Kalendergenerator
+   ========================================================================== */
+
+.biu-generator-wrapper-div {
+    padding: 10px 0;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.biu-form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+.biu-form-group {
+    flex: 1;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.biu-form-group label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #23282d;
+    margin-bottom: 6px;
+}
+
+.biu-form-group input, 
+.biu-form-group select {
+    height: 32px;
+    padding: 0 8px;
+    background: #fff;
+    font-size: 13px;
+    box-sizing: border-box;
+    color: #23282d;
+}
+
+/* De nya smidiga tids-dropdownsen */
+.biu-time-block-wrapper {
+    min-width: 180px;
+    max-width: 200px;
+}
+
+.biu-time-dropdown-flex {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 32px;
+}
+
+.biu-time-dropdown-flex select {
+    width: 48px;
+    height: 32px;
+    padding: 0 4px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.biu-time-dropdown-flex span {
+    font-weight: 700;
+    font-size: 14px;
+    color: #23282d;
+}
+
+.biu-time-dash {
+    margin: 0 4px;
+}
+
+/* Datumintervalls-separator (-) */
+.biu-date-separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    height: 32px;
+    padding-top: 20px;
+    box-sizing: border-box;
+}
+
+/* Uteslut datum blocket */
+.biu-btn-wire-secondary {
+    height: 32px !important;
+    border: 2px solid #23282d !important;
+    background: #fff !important;
+    color: #23282d !important;
+    font-weight: 700 !important;
+}
+
+.biu-exclude-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.biu-exclude-pill {
+    background: #f0f0f1;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.biu-exclude-pill:hover {
+    background: #d94f5c;
+    color: #fff;
+    border-color: #d94f5c;
+}
+
+/* Lägg till +-knappen */
+.biu-btn-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.biu-btn-submit {
+    background: #fff !important;
+    border: 2px solid #23282d !important;
+    color: #23282d !important;
+    font-weight: 700 !important;
+    height: 34px !important;
+    padding: 0 16px !important;
+    cursor: pointer;
+}
+
+.biu-btn-submit:hover {
+    background: #23282d !important;
+    color: #fff !important;
+}
+
+/* Sektionen för sparade rader */
+.biu-list-header {
+    margin-top: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #23282d;
+    border-top: 2px solid #ccd0d4;
+    padding-top: 15px;
+    margin-bottom: 15px;
+}
+
+.biu-master-grid-container {
+    max-width: 460px; /* Håller listan slimmad exakt som på bilden */
+}
+
+.biu-wire-item-row {
+    margin-bottom: 8px;
+}
+
+.biu-wire-main-bar {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    height: 48px;
+    cursor: pointer;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.biu-wire-main-bar:hover {
+    background: #f9f9f9;
+}
+
+/* Kalenderbrickan till vänster */
+.biu-wire-date-badge {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 100%;
+    border-right: 2px solid #23282d;
+    font-weight: 700;
+    box-sizing: border-box;
+    background: #f4f4f5;
+}
+
+.biu-badge-m {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #555;
+    line-height: 1;
+}
+
+.biu-badge-d {
+    font-size: 16px;
+    color: #23282d;
+    line-height: 1;
+    margin-top: 2px;
+}
+
+/* Detaljtexten i mitten */
+.biu-wire-details {
+    padding-left: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.biu-wire-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: #23282d;
+}
+
+.biu-wire-meta-text {
+    font-size: 11px;
+    color: #666;
+    margin-top: 1px;
+}
+
+/* Radera-krysset */
+.biu-wire-delete-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    font-size: 13px;
+    color: #a00;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.biu-wire-delete-btn:hover {
+    color: #f00;
+}
+
+/* Inline-redigeringen under brickan */
+.biu-wire-edit-panel {
+    border-top: none;
+    background: #f9f9f9;
+    padding: 12px;
+    border-radius: 0 0 4px 4px;
+    margin-top: -2px;
+    box-sizing: border-box;
+}
