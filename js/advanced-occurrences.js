@@ -1,13 +1,9 @@
-/**
- * BIUGU - Kalenderapplikation (Dropdown-tid & Ren Wireframe-layout)
- */
 (() => {
     'use strict';
 
-    console.log('🚀 BIUGU: Startar optimerad wireframe-motor...');
+    console.log('🚀 BIUGU: Startar optimerad och normaliserad kalendermotor...');
     
     const biuPlacesData = window.biuCalendarSetup?.places || [];
-    const biuAreasData = window.biuCalendarSetup?.areas || [];
     let localOccurrences = window.biuCalendarSetup?.occurrences || [];
     let excludedDates = [];
     let attempts = 0;
@@ -15,7 +11,6 @@
     const checkExist = setInterval(() => {
         attempts++;
         const targetBoxInside = document.querySelector('#pods-meta-plats-och-tid .inside');
-        
         if (targetBoxInside) {
             clearInterval(checkExist);
             initOccurrenceManager(targetBoxInside);
@@ -26,13 +21,9 @@
     const initOccurrenceManager = (targetBoxInside) => {
         targetBoxInside.innerHTML = '';
 
-        let placeOptions = '<option value="">-- Välj en --</option>';
+        let placeOptions = '<option value="">-- Välj en plats --</option>';
         biuPlacesData.forEach(p => placeOptions += `<option value="${p.id}">${p.title}</option>`);
 
-        let areaOptions = '<option value="">-- Välj ett --</option>';
-        biuAreasData.forEach(a => areaOptions += `<option value="${a.id}">${a.title}</option>`);
-
-        // Hjälpfunktion för att generera tids-dropdowns
         const generateHourOptions = (selectedHour = '12') => {
             let html = '';
             for (let i = 0; i < 24; i++) {
@@ -51,11 +42,37 @@
             return html;
         };
 
+        const todayObj = new Date();
+        const maxDateObj = new Date();
+        maxDateObj.setMonth(maxDateObj.getMonth() + 6);
+
+        const formatISO = (d) => d.toISOString().split('T')[0];
+        const minDateStr = formatISO(todayObj);
+        const maxDateStr = formatISO(maxDateObj);
+
+        const timeSelectorsHtml = `
+            <div class="biu-form-group biu-time-block-wrapper">
+                <label>Tid *</label>
+                <div class="biu-time-dropdown-flex">
+                    <select id="biu-time-sh">${generateHourOptions('12')}</select>
+                    <span>:</span>
+                    <select id="biu-time-sm">${generateMinuteOptions('00')}</select>
+                    <span class="biu-time-dash">-</span>
+                    <select id="biu-time-eh">${generateHourOptions('13')}</select>
+                    <span>:</span>
+                    <select id="biu-time-em">${generateMinuteOptions('00')}</select>
+                </div>
+            </div>
+        `;
+
         const wrapper = document.createElement('div');
         wrapper.className = 'biu-generator-wrapper-div';
+        
+        // Vi skapar HTML-strukturen för datum EN GÅNG för att inte radera minnet.
         wrapper.innerHTML = `
             <div class="biu-generator-box">
                 <input type="hidden" name="biu_occurrences_transport" id="biu-occurrences-transport-field">
+                <input type="hidden" name="biu_occurrences_nonce" value="${window.biuCalendarSetup?.nonce || ''}">
                 
                 <div class="biu-form-row">
                     <div class="biu-form-group" style="max-width: 250px;">
@@ -71,18 +88,15 @@
 
                 <div class="biu-form-row">
                     <div class="biu-form-group">
-                        <label>Område *</label>
-                        <select id="biu-field-area">${areaOptions}</select>
-                    </div>
-                    <div class="biu-form-group">
                         <label>Plats *</label>
                         <select id="biu-field-location">${placeOptions}</select>
+                        <span id="biu-detected-area-badge" style="font-size:12px; margin-top:6px; font-weight:700; color:#0073aa;"></span>
                     </div>
                 </div>
 
                 <div class="biu-form-row" id="biu-custom-settings-row" style="display:none;">
                     <div class="biu-form-group" style="max-width: 200px;">
-                        <label>Repetation *</label>
+                        <label>Repetition *</label>
                         <select id="biu-custom-type">
                             <option value="dagligen">Dagvis</option>
                             <option value="veckovis" selected>Veckovis</option>
@@ -94,13 +108,24 @@
                     </div>
                 </div>
 
-                <div class="biu-form-row" id="biu-dynamic-date-row"></div>
+                <div class="biu-form-row" id="biu-dynamic-date-row">
+                    <div class="biu-form-group">
+                        <label id="biu-start-date-label">Datum *</label>
+                        <input type="date" id="biu-date-start" min="${minDateStr}" max="${maxDateStr}">
+                    </div>
+                    <div class="biu-date-separator" id="biu-date-separator" style="display:none;">-</div>
+                    <div class="biu-form-group" id="biu-end-date-group" style="display:none;">
+                        <label>Datum Slut *</label>
+                        <input type="date" id="biu-date-end" min="${minDateStr}" max="${maxDateStr}">
+                    </div>
+                    ${timeSelectorsHtml}
+                </div>
 
                 <div id="biu-exclude-row" style="display:none;">
                     <div class="biu-form-row" style="align-items: flex-end;">
                         <div class="biu-form-group" style="max-width: 200px;">
-                            <label>Uteslut datum *</label>
-                            <input type="date" id="biu-field-exclude">
+                            <label>Uteslut datum</label>
+                            <input type="date" id="biu-field-exclude" min="${minDateStr}" max="${maxDateStr}">
                         </div>
                         <button type="button" id="biu-btn-add-exclude" class="button biu-btn-wire-secondary">Lägg till</button>
                     </div>
@@ -112,7 +137,7 @@
                 </div>
             </div>
 
-            <div class="biu-list-header">Fler tillfällen</div>
+            <div class="biu-list-header" style="background:#fff; padding: 10px; border-radius:3px; border:1px solid #ccd0d4;">Tillagda Tillfällen</div>
             <div id="biu-master-list-render" class="biu-master-grid-container"></div>
         `;
         
@@ -122,15 +147,18 @@
         const customSettings  = document.getElementById('biu-custom-settings-row');
         const excludeRow      = document.getElementById('biu-exclude-row');
         const transportField  = document.getElementById('biu-occurrences-transport-field');
-        const areaSelect      = document.getElementById('biu-field-area');
         const locationSelect  = document.getElementById('biu-field-location');
+        const areaBadge       = document.getElementById('biu-detected-area-badge');
+        
+        // Element för datumlogiken
+        const startDateLabel  = document.getElementById('biu-start-date-label');
+        const endDateGroup    = document.getElementById('biu-end-date-group');
+        const dateSeparator   = document.getElementById('biu-date-separator');
 
-        const formatLocalDate = (dateObj) => {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        };
+        locationSelect.addEventListener('change', function() {
+            const matched = biuPlacesData.find(p => p.id == this.value);
+            areaBadge.textContent = matched ? `Område: ${matched.area} (Hämtas automatiskt)` : '';
+        });
 
         const getSwedishMonth = (dateStr) => {
             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'];
@@ -140,82 +168,34 @@
 
         const toggleFormLayout = () => {
             const mode = repeatSelect.value;
-            const dateRow = document.getElementById('biu-dynamic-date-row');
-
+            
             customSettings.style.display = (mode === 'custom') ? 'flex' : 'none';
             excludeRow.style.display = (mode === 'en_gang') ? 'none' : 'block';
 
-            // Generera tidskomponenterna med dropdown-menyer istället för klockor
-            const timeSelectorsHtml = `
-                <div class="biu-form-group biu-time-block-wrapper">
-                    <label>Tid *</label>
-                    <div class="biu-time-dropdown-flex">
-                        <select id="biu-time-sh">${generateHourOptions('12')}</select>
-                        <span>:</span>
-                        <select id="biu-time-sm">${generateMinuteOptions('00')}</select>
-                        <span class="biu-time-dash">-</span>
-                        <select id="biu-time-eh">${generateHourOptions('13')}</select>
-                        <span>:</span>
-                        <select id="biu-time-em">${generateMinuteOptions('00')}</select>
-                    </div>
-                </div>
-            `;
-
+            // Dölj eller visa elementen istället för att använda innerHTML (Bevarar formulärdata)
             if (mode === 'en_gang') {
-                dateRow.innerHTML = `
-                    <div class="biu-form-group">
-                        <label>Datum *</label>
-                        <input type="date" id="biu-date-start">
-                    </div>
-                    ${timeSelectorsHtml}
-                `;
+                startDateLabel.innerText = 'Datum *';
+                endDateGroup.style.display = 'none';
+                dateSeparator.style.display = 'none';
             } else {
-                dateRow.innerHTML = `
-                    <div class="biu-form-group">
-                        <label>Datum Start *</label>
-                        <input type="date" id="biu-date-start">
-                    </div>
-                    <div class="biu-date-separator">-</div>
-                    <div class="biu-form-group">
-                        <label>Datum Slut *</label>
-                        <input type="date" id="biu-date-end">
-                        <span id="biu-max-hint" style="font-size:11px; color:#d94f5c; margin-top:4px; font-weight:600;"></span>
-                    </div>
-                    ${timeSelectorsHtml}
-                `;
-
-                document.getElementById('biu-date-start').addEventListener('change', enforce6MonthLimit);
-                document.getElementById('biu-date-end').addEventListener('change', enforce6MonthLimit);
+                startDateLabel.innerText = 'Datum Start *';
+                endDateGroup.style.display = 'flex';
+                dateSeparator.style.display = 'flex';
             }
         };
 
-        const enforce6MonthLimit = () => {
-            const startInput = document.getElementById('biu-date-start');
-            const endInput   = document.getElementById('biu-date-end');
-            const hint       = document.getElementById('biu-max-hint');
-            
-            if (!startInput || !startInput.value) return;
-
-            const sParts = startInput.value.split('-');
-            const maxLimit = new Date(sParts[0], sParts[1] - 1, sParts[2]);
-            maxLimit.setMonth(maxLimit.getMonth() + 6);
-            const maxLimitStr = formatLocalDate(maxLimit);
-
+        // Säkerhetsspärr: Slutdatum får inte vara innan Startdatum
+        document.getElementById('biu-date-start').addEventListener('change', function() {
+            const endInput = document.getElementById('biu-date-end');
             if (endInput) {
-                endInput.setAttribute('max', maxLimitStr);
-                if (hint) hint.innerHTML = `(Max t.o.m ${maxLimitStr})`;
-
-                if (endInput.value && endInput.value > maxLimitStr) {
-                    alert('⚠️ Slutdatum har begränsats till maxgränsen (6 månader).');
-                    endInput.value = maxLimitStr;
-                }
+                endInput.min = this.value;
+                if (endInput.value && endInput.value < this.value) endInput.value = this.value;
             }
-        };
+        });
 
         document.getElementById('biu-btn-add-exclude').addEventListener('click', () => {
             const exInput = document.getElementById('biu-field-exclude');
             if (!exInput.value) return;
-
             if (!excludedDates.includes(exInput.value)) {
                 excludedDates.push(exInput.value);
                 renderExcludePills();
@@ -240,18 +220,13 @@
 
         document.getElementById('biu-btn-submit-master').addEventListener('click', () => {
             const startDField = document.getElementById('biu-date-start');
-            
-            if (!areaSelect.value) return alert('Du måste välja ett "Område"!');
-            if (!locationSelect.value) return alert('Du måste välja en "Plats"!');
+            if (!locationSelect.value) return alert('Du måste välja en plats!');
             if (!startDField || !startDField.value) return alert('Du måste välja ett startdatum!');
 
-            // Bygg ihop HH:MM-strängarna från dropdown-menyerna live
             const startTime = `${document.getElementById('biu-time-sh').value}:${document.getElementById('biu-time-sm').value}`;
             const endTime   = `${document.getElementById('biu-time-eh').value}:${document.getElementById('biu-time-em').value}`;
-
             const mode = repeatSelect.value;
             const locationId = locationSelect.value;
-            const areaId     = areaSelect.value;
 
             if (mode === 'en_gang') {
                 localOccurrences.push({
@@ -259,8 +234,7 @@
                     date: startDField.value,
                     start_time: startTime,
                     end_time: endTime,
-                    location: locationId,
-                    omrade: areaId
+                    location: locationId
                 });
             } else {
                 const endDField = document.getElementById('biu-date-end');
@@ -268,9 +242,13 @@
 
                 const sParts = startDField.value.split('-');
                 const current = new Date(sParts[0], sParts[1] - 1, sParts[2]);
-
                 const eParts = endDField.value.split('-');
                 const endLoop = new Date(eParts[0], eParts[1] - 1, eParts[2]);
+
+                if (endLoop > maxDateObj) {
+                    alert('⚠️ Slutdatumet sträcker sig längre än de tillåtna 6 månaderna och har beskurits.');
+                    endLoop.setTime(maxDateObj.getTime());
+                }
 
                 let skipDays = 7; 
                 if (mode === 'manadsvis') skipDays = 'monthly';
@@ -283,7 +261,10 @@
                 let loopCount = 0;
                 while (current <= endLoop && loopCount < 150) {
                     loopCount++;
-                    const currentDateStr = formatLocalDate(current);
+                    const y = current.getFullYear();
+                    const m = String(current.getMonth() + 1).padStart(2, '0');
+                    const d = String(current.getDate()).padStart(2, '0');
+                    const currentDateStr = `${y}-${m}-${d}`;
 
                     if (!excludedDates.includes(currentDateStr)) {
                         localOccurrences.push({
@@ -291,8 +272,7 @@
                             date: currentDateStr,
                             start_time: startTime,
                             end_time: endTime,
-                            location: locationId,
-                            omrade: areaId
+                            location: locationId
                         });
                     }
 
@@ -305,7 +285,6 @@
             }
 
             localOccurrences.sort((a, b) => new Date(a.date) - new Date(b.date));
-            
             if (document.getElementById('biu-date-start')) document.getElementById('biu-date-start').value = '';
             if (document.getElementById('biu-date-end')) document.getElementById('biu-date-end').value = '';
 
@@ -329,19 +308,12 @@
             localOccurrences.forEach((occ, index) => {
                 const matchedPlace = biuPlacesData.find(p => p.id == occ.location);
                 const placeTitle   = matchedPlace ? matchedPlace.title : 'Ingen plats';
-                
-                const matchedArea  = biuAreasData.find(a => a.id == occ.omrade);
-                const areaTitle    = matchedArea ? matchedArea.title : 'Inget område';
-
+                const areaTitle    = matchedPlace ? matchedPlace.area : 'Inget område';
                 const monthLabel   = getSwedishMonth(occ.date);
                 const dayLabel     = new Date(occ.date).getDate();
 
-                // Separera sparad tid till timme/minut för dropdownsen i inline-ändringen
                 const [sh, sm] = occ.start_time.split(':');
                 const [eh, em] = occ.end_time.split(':');
-
-                let inlineAreaOptions = '';
-                biuAreasData.forEach(a => inlineAreaOptions += `<option value="${a.id}" ${occ.omrade == a.id ? 'selected' : ''}>${a.title}</option>`);
 
                 let inlinePlaceOptions = '';
                 biuPlacesData.forEach(p => inlinePlaceOptions += `<option value="${p.id}" ${occ.location == p.id ? 'selected' : ''}>${p.title}</option>`);
@@ -362,7 +334,7 @@
                     </div>
                     
                     <div id="biu-edit-panel-${index}" class="biu-wire-edit-panel" style="display:none;">
-                        <div class="" style="align-items: flex-end;">
+                        <div style="align-items: flex-end;">
                             <div class="biu-form-group" style="min-width:160px; max-width:160px;">
                                 <label>Ändra tid</label>
                                 <div class="biu-time-dropdown-flex">
@@ -374,10 +346,6 @@
                                     <span>:</span>
                                     <select class="biu-edit-em" data-index="${index}">${generateMinuteOptions(em)}</select>
                                 </div>
-                            </div>
-                            <div class="biu-form-group">
-                                <label>Ändra Område</label>
-                                <select class="biu-edit-area" data-index="${index}">${inlineAreaOptions}</select>
                             </div>
                             <div class="biu-form-group">
                                 <label>Ändra Plats</label>
@@ -414,29 +382,22 @@
                 });
             });
 
-            document.querySelectorAll('.biu-edit-sh, .biu-edit-sm, .biu-edit-eh, .biu-edit-em, .biu-edit-loc, .biu-edit-area').forEach(input => {
+            document.querySelectorAll('.biu-edit-sh, .biu-edit-sm, .biu-edit-eh, .biu-edit-em, .biu-edit-loc').forEach(input => {
                 input.addEventListener('change', function() {
                     const idx = this.getAttribute('data-index');
                     const panel = document.getElementById(`biu-edit-panel-${idx}`);
                     
-                    // Om det är tids-dropdowns, baka ihop dem till HH:MM innan vi sparar
                     if (this.classList.contains('biu-edit-sh') || this.classList.contains('biu-edit-sm')) {
-                        const sh = panel.querySelector('.biu-edit-sh').value;
-                        const sm = panel.querySelector('.biu-edit-sm').value;
-                        localOccurrences[idx].start_time = `${sh}:${sm}`;
+                        localOccurrences[idx].start_time = `${panel.querySelector('.biu-edit-sh').value}:${panel.querySelector('.biu-edit-sm').value}`;
                     }
                     if (this.classList.contains('biu-edit-eh') || this.classList.contains('biu-edit-em')) {
-                        const eh = panel.querySelector('.biu-edit-eh').value;
-                        const em = panel.querySelector('.biu-edit-em').value;
-                        localOccurrences[idx].end_time = `${eh}:${em}`;
+                        localOccurrences[idx].end_time = `${panel.querySelector('.biu-edit-eh').value}:${panel.querySelector('.biu-edit-em').value}`;
+                    }
+                    if (this.classList.contains('biu-edit-loc')) {
+                        localOccurrences[idx].location = this.value;
                     }
                     
-                    if (this.classList.contains('biu-edit-loc')) localOccurrences[idx].location = this.value;
-                    if (this.classList.contains('biu-edit-area')) localOccurrences[idx].omrade = this.value;
-                    
                     if (transportField) transportField.value = JSON.stringify(localOccurrences);
-                    
-                    // Rita om listan för att uppdatera texterna direkt på brickan
                     renderMasterList();
                     document.getElementById(`biu-edit-panel-${idx}`).style.display = 'block';
                 });

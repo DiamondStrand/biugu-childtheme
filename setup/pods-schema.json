@@ -1,7 +1,7 @@
 {
     "@meta": {
         "version": "3.3.9",
-        "build": 1781359197
+        "build": 1781371242
     },
     "settings": {
         "types_only": "0",
@@ -37,7 +37,7 @@
             "type": "taxonomy",
             "storage": "table",
             "hierarchical": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "built_in_post_types_event": "1",
             "built_in_post_types_article": "0",
             "built_in_post_types_review": "0",
@@ -69,7 +69,7 @@
             "built_in_taxonomies_area": "0",
             "built_in_taxonomies_event_tag": "0",
             "built_in_taxonomies_age_group": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "show_ui": "1",
             "show_in_menu": "1",
             "menu_position": "4",
@@ -117,7 +117,7 @@
             "storage": "table",
             "supports_title": "1",
             "supports_editor": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "built_in_taxonomies_event_category": "0",
             "built_in_taxonomies_area": "0",
             "built_in_taxonomies_event_tag": "0",
@@ -177,7 +177,7 @@
             "built_in_taxonomies_area": "0",
             "built_in_taxonomies_event_tag": "0",
             "built_in_taxonomies_age_group": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "show_ui": "1",
             "show_in_menu": "1",
             "menu_position": "4",
@@ -263,11 +263,77 @@
             "menu_icon": "dashicons-calendar-alt",
             "groups": [
                 {
+                    "name": "paketinstallningar",
+                    "id": 81076,
+                    "label": "Paketinst\u00e4llningar",
+                    "description": "",
+                    "weight": 0,
+                    "roles_allowed": "administrator",
+                    "meta_box_context": "normal",
+                    "meta_box_priority": "default",
+                    "fields": [
+                        {
+                            "name": "is_package",
+                            "id": 81044,
+                            "label": "\u00c4r ett paket (Inneh\u00e5ller flera event)",
+                            "description": "",
+                            "weight": 0,
+                            "type": "boolean"
+                        },
+                        {
+                            "name": "packaged_events",
+                            "id": 81051,
+                            "label": "Event som ing\u00e5r i detta paket",
+                            "description": "",
+                            "weight": 1,
+                            "type": "pick",
+                            "pick_object": "post_type",
+                            "pick_val": "event",
+                            "pick_format_type": "single",
+                            "pick_format_single": "dropdown",
+                            "pick_format_multi": "list",
+                            "pick_display_format_multi": "default",
+                            "pick_display_format_separator": ", ",
+                            "pick_allow_add_new": "0",
+                            "pick_taggable": "0",
+                            "pick_show_icon": "1",
+                            "pick_show_edit_link": "1",
+                            "pick_show_view_link": "1",
+                            "pick_limit": "0",
+                            "pick_user_role": "Administrator",
+                            "pick_sync_taxonomy": "0",
+                            "pick_sync_taxonomy_hide_taxonomy_ui": "0",
+                            "pick_post_status": "publish",
+                            "pick_post_author": "0",
+                            "default_evaluate_tags": "0",
+                            "default_empty_fields": "0",
+                            "roles_allowed": "administrator",
+                            "enable_conditional_logic": "1",
+                            "conditional_logic_save_value": "0",
+                            "rest_pick_response": "array",
+                            "rest_pick_depth": "1",
+                            "required": "0",
+                            "unique": "0",
+                            "conditional_logic": {
+                                "action": "show",
+                                "logic": "any",
+                                "rules": [
+                                    {
+                                        "field": "is_package",
+                                        "compare": "=",
+                                        "value": "1"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
                     "name": "allmant",
                     "id": 81075,
                     "label": "Allm\u00e4nt",
                     "description": "",
-                    "weight": 0,
+                    "weight": 1,
                     "roles_allowed": "administrator",
                     "meta_box_context": "normal",
                     "meta_box_priority": "high",
@@ -310,11 +376,31 @@
                             "default_value": "0"
                         },
                         {
+                            "name": "pris_okant",
+                            "id": 81245,
+                            "label": "Pris ok\u00e4nt",
+                            "description": "Om priset \u00e4r ok\u00e4nt och vi ska meddela att bes\u00f6karen b\u00f6r se eventes sida f\u00f6r mer information.",
+                            "weight": 1,
+                            "type": "boolean",
+                            "boolean_format_type": "checkbox",
+                            "boolean_yes_label": "Ja",
+                            "boolean_no_label": "Nej",
+                            "default_evaluate_tags": "0",
+                            "default_empty_fields": "0",
+                            "roles_allowed": "administrator",
+                            "enable_conditional_logic": "0",
+                            "conditional_logic_save_value": "0",
+                            "rest_pick_response": "array",
+                            "rest_pick_depth": "1",
+                            "required": "0",
+                            "unique": "0"
+                        },
+                        {
                             "name": "organizer_id",
                             "id": 81037,
                             "label": "Arrang\u00f6r",
                             "description": "",
-                            "weight": 1,
+                            "weight": 2,
                             "type": "pick",
                             "pick_object": "pod",
                             "pick_val": "organizer"
@@ -324,7 +410,7 @@
                             "id": 81041,
                             "label": "L\u00e4nk till extern sida",
                             "description": "",
-                            "weight": 2,
+                            "weight": 3,
                             "type": "website"
                         }
                     ]
@@ -334,7 +420,7 @@
                     "id": 81082,
                     "label": "Plats och tid",
                     "description": "",
-                    "weight": 1,
+                    "weight": 2,
                     "roles_allowed": "administrator",
                     "meta_box_context": "normal",
                     "meta_box_priority": "default",
@@ -364,7 +450,7 @@
                     "id": 81064,
                     "label": "Status",
                     "description": "",
-                    "weight": 2,
+                    "weight": 3,
                     "roles_allowed": "administrator",
                     "meta_box_context": "side",
                     "meta_box_priority": "default",
@@ -382,78 +468,23 @@
                             "type": "boolean"
                         },
                         {
-                            "name": "status_custom",
+                            "name": "custom_badge",
                             "id": 81046,
-                            "label": "Anpassad Status",
-                            "description": "",
+                            "label": "Etiketter",
+                            "description": "Fyll i ett ord som ska sticka ut p\u00e5 eventkortet, t.ex. 'Prisv\u00e4rt' eller 'Helgspecial'.",
                             "weight": 1,
-                            "type": "text"
-                        }
-                    ]
-                },
-                {
-                    "name": "paketinstallningar",
-                    "id": 81076,
-                    "label": "Paketinst\u00e4llningar",
-                    "description": "",
-                    "weight": 3,
-                    "roles_allowed": "administrator",
-                    "meta_box_context": "normal",
-                    "meta_box_priority": "default",
-                    "fields": [
-                        {
-                            "name": "is_package",
-                            "id": 81044,
-                            "label": "\u00c4r ett paket (Inneh\u00e5ller flera event)",
-                            "description": "",
-                            "weight": 0,
-                            "type": "boolean"
-                        },
-                        {
-                            "name": "packaged_events",
-                            "id": 81051,
-                            "label": "Event som ing\u00e5r i detta paket",
-                            "description": "",
-                            "weight": 1,
-                            "type": "pick",
-                            "pick_object": "post_type",
-                            "pick_val": "event",
-                            "pick_format_type": "single",
-                            "pick_format_single": "dropdown",
-                            "pick_format_multi": "list",
-                            "pick_display_format_multi": "default",
-                            "pick_display_format_separator": ", ",
-                            "pick_allow_add_new": "1",
-                            "pick_taggable": "0",
-                            "pick_show_icon": "1",
-                            "pick_show_edit_link": "1",
-                            "pick_show_view_link": "1",
-                            "pick_limit": "0",
-                            "pick_user_role": "Administrator",
-                            "pick_sync_taxonomy": "0",
-                            "pick_sync_taxonomy_hide_taxonomy_ui": "0",
-                            "pick_post_status": "publish",
-                            "pick_post_author": "0",
+                            "type": "text",
+                            "text_allowed_html_tags": "strong em a ul ol li b i",
+                            "text_max_length": "255",
                             "default_evaluate_tags": "0",
                             "default_empty_fields": "0",
                             "roles_allowed": "administrator",
-                            "enable_conditional_logic": "1",
+                            "enable_conditional_logic": "0",
                             "conditional_logic_save_value": "0",
                             "rest_pick_response": "array",
                             "rest_pick_depth": "1",
                             "required": "0",
-                            "unique": "0",
-                            "conditional_logic": {
-                                "action": "show",
-                                "logic": "any",
-                                "rules": [
-                                    {
-                                        "field": "is_package",
-                                        "compare": "=",
-                                        "value": "1"
-                                    }
-                                ]
-                            }
+                            "unique": "0"
                         }
                     ]
                 },
@@ -591,6 +622,36 @@
                             "paragraph_allow_shortcode": "0"
                         }
                     ]
+                },
+                {
+                    "name": "taxonomies",
+                    "id": 81246,
+                    "label": "Taxonomies",
+                    "description": "",
+                    "weight": 6,
+                    "roles_allowed": "administrator",
+                    "meta_box_context": "side",
+                    "meta_box_priority": "default",
+                    "fields": [
+                        {
+                            "name": "taxonomies",
+                            "id": 81247,
+                            "label": "Taxonomies",
+                            "description": "",
+                            "weight": 0,
+                            "type": "heading",
+                            "heading_tag": "h2",
+                            "default_evaluate_tags": "0",
+                            "default_empty_fields": "0",
+                            "roles_allowed": "administrator",
+                            "enable_conditional_logic": "0",
+                            "conditional_logic_save_value": "0",
+                            "rest_pick_response": "array",
+                            "rest_pick_depth": "1",
+                            "required": "0",
+                            "unique": "0"
+                        }
+                    ]
                 }
             ]
         },
@@ -603,18 +664,18 @@
             "storage": "table",
             "supports_title": "1",
             "supports_editor": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "built_in_taxonomies_event_category": "0",
             "built_in_taxonomies_event_tag": "0",
             "built_in_taxonomies_age_group": "0",
-            "show_ui": "0",
-            "show_in_menu": "0",
+            "show_ui": "1",
+            "show_in_menu": "1",
             "menu_position": "0",
-            "show_in_nav_menus": "0",
-            "show_in_admin_bar": "0",
-            "built_in_taxonomies_area": "1",
+            "show_in_nav_menus": "1",
+            "show_in_admin_bar": "1",
             "name_admin_bar": "Tillf\u00e4llen",
             "menu_name": "Tillf\u00e4llen",
+            "built_in_taxonomies_area": "0",
             "groups": [
                 {
                     "name": "fler_falt",
@@ -696,7 +757,7 @@
             "type": "taxonomy",
             "storage": "table",
             "hierarchical": "1",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "built_in_post_types_event": "1",
             "built_in_post_types_article": "0",
             "built_in_post_types_review": "0",
@@ -723,12 +784,12 @@
             "type": "taxonomy",
             "storage": "table",
             "hierarchical": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "built_in_post_types_event": "0",
             "built_in_post_types_article": "0",
             "built_in_post_types_review": "0",
-            "built_in_post_types_event_occurrence": "1",
-            "built_in_post_types_place": "0",
+            "built_in_post_types_event_occurrence": "0",
+            "built_in_post_types_place": "1",
             "show_ui": "1",
             "show_in_menu": "1",
             "menu_name": "Omr\u00e5den",
@@ -763,16 +824,16 @@
             "supports_title": "1",
             "supports_editor": "0",
             "built_in_taxonomies_event_category": "0",
-            "built_in_taxonomies_area": "0",
             "built_in_taxonomies_event_tag": "0",
             "built_in_taxonomies_age_group": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "show_ui": "1",
             "show_in_menu": "1",
             "menu_position": "2",
             "menu_icon": "dashicons-location",
             "show_in_nav_menus": "1",
             "show_in_admin_bar": "1",
+            "built_in_taxonomies_area": "1",
             "groups": [
                 {
                     "name": "fler_falt",
@@ -822,7 +883,7 @@
             "built_in_taxonomies_area": "0",
             "built_in_taxonomies_event_tag": "0",
             "built_in_taxonomies_age_group": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "show_ui": "1",
             "show_in_menu": "1",
             "menu_position": "5",
@@ -867,7 +928,7 @@
             "type": "taxonomy",
             "storage": "table",
             "hierarchical": "0",
-            "_migrated_28": "1",
+            "_migrated_28": "0",
             "built_in_post_types_event": "1",
             "built_in_post_types_article": "0",
             "built_in_post_types_review": "0",
