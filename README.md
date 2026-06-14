@@ -18,7 +18,7 @@ Detta är ett **barntema (child theme) för Divi 5**. För att temat och all des
 
 Vi följer strikta regler för databasnormalisering för att hålla databasen snabb och sökningarna effektiva:
 1. **Ingen redundant data:** Egenskaper lagras där de logiskt hör hemma.
-2. **Platslogiken:** Ett "Område" (Taxonomi) är strikt kopplat till en "Plats" (CPT), *inte* till ett "Event" eller "Tillfälle". Området traverseras fram dynamiskt vid sökning (`location.area_id.name`).
+2. **Platslogiken:** Ett "Område" (Taxonomi) är strikt kopplat till en "Plats" (CPT), *inte* till ett "Event" eller "Tillfälle". Området traverseras (följer relationstråden/vandra steg för steg från Event ➔ Plats ➔ Område) fram dynamiskt vid sökning (`location.area_id.name`).
 3. **Paket (Parent/Child):** Övergripande eventpaket (t.ex. "Sommarlov") har egna ID:n. Del-event kopplas in i paketet, och tillfällen genereras automatiskt. Ett paket har inga egna tids-instanser.
 
 ## 📝 Namngivnings- & Bidragsregler
